@@ -708,7 +708,7 @@ $pageTitle = 'Phở Bò Hà Nội – Công Thức Chi Tiết | BẾP VIỆT';
     setTimeout(() => window.print(), 500);
   }
 
-  function guiBinhLuan() {
+   function guiBinhLuan() {
     const textarea = document.querySelector('.binh-luan-o-nhap textarea');
     if (textarea && textarea.value.trim()) {
       window.BepViet.hienThongBao('✅ Bình luận của bạn đã được gửi!', 'thanh-cong');
@@ -720,3 +720,4 @@ $pageTitle = 'Phở Bò Hà Nội – Công Thức Chi Tiết | BẾP VIỆT';
 </script>
 </body>
 </html>
+ 
