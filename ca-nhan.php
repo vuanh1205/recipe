@@ -16,6 +16,100 @@ $pageTitle = 'Trang Cá Nhân – BẾP VIỆT';
   <style>
     .ca-nhan-trang { padding-top: 70px; }
 
+    /* Thanh điều hướng: các class riêng của trang cá nhân */
+    .thanh-dieu-huong {
+      position: fixed; inset: 0 0 auto; z-index: 1000;
+      background: rgba(253, 246, 236, 0.95);
+      border-bottom: 1px solid var(--mau-vien);
+      box-shadow: var(--bong-nhe);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    }
+    .nav-noi {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px; max-width: var(--rong-max); margin: 0 auto;
+      padding: 0 var(--khoang-lg); gap: var(--khoang-md);
+    }
+    .nav-logo { display: flex; align-items: center; gap: var(--khoang-sm); flex-shrink: 0; }
+    .logo-chu { display: flex; flex-direction: column; line-height: 1.1; }
+    .logo-slogan { font-size: 0.65rem; color: var(--mau-chu-phu); font-weight: 500; }
+    .thanh-dieu-huong .nav-menu { flex: 1; justify-content: center; }
+    .thanh-dieu-huong .nav-menu > li { position: relative; }
+    .nav-co-menu-con { display: inline-flex; align-items: center; gap: 4px; }
+    .nav-menu-con {
+      display: none; position: absolute; top: calc(100% + 8px); left: 0; z-index: 10;
+      min-width: 185px; padding: 8px; background: white;
+      border: 1px solid var(--mau-vien-nhat); border-radius: var(--bo-vua); box-shadow: var(--bong-vua);
+    }
+    .thanh-dieu-huong .nav-menu > li:hover .nav-menu-con { display: block; }
+    .nav-menu-con-muc, .dropdown-muc {
+      display: block; padding: 8px 10px; border-radius: var(--bo-nho);
+      color: var(--mau-chu-chinh); font-size: 0.85rem; white-space: nowrap;
+    }
+    .nav-menu-con-muc:hover, .dropdown-muc:hover, .dropdown-muc.hoat-dong {
+      background: var(--mau-do-nhat); color: var(--mau-do-gach);
+    }
+    .nav-tai-khoan { position: relative; flex-shrink: 0; }
+    .tai-khoan-dropdown-menu {
+      display: none; position: absolute; top: calc(100% + 10px); right: 0; z-index: 10;
+      min-width: 180px; padding: 8px; background: white;
+      border: 1px solid var(--mau-vien-nhat); border-radius: var(--bo-vua); box-shadow: var(--bong-vua);
+    }
+    .dropdown-phan-cach { height: 1px; margin: 6px 0; background: var(--mau-vien-nhat); }
+    .dropdown-muc.xuat-ky { width: 100%; border: 0; background: none; text-align: left; cursor: pointer; }
+    .dropdown-muc.xuat-ky:hover { background: var(--mau-do-nhat); color: var(--mau-do-gach); }
+    .nav-menu-toggle { display: none; padding: 8px; background: none; font-size: 1.25rem; }
+
+    /* Chân trang */
+    .chan-trang {
+      padding: 0;
+      background: #1a1a1a;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .chan-noi {
+      max-width: var(--rong-max);
+      margin: 0 auto;
+      padding: 3.5rem var(--khoang-lg) 0;
+    }
+    .chan-luoi {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 4rem;
+      padding-bottom: 3rem;
+    }
+    .chan-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--khoang-sm);
+      margin-bottom: 1rem;
+    }
+    .chan-mo-ta {
+      max-width: 460px;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.9rem;
+      line-height: 1.75;
+    }
+    .chan-tieu-de {
+      margin: 0 0 1rem;
+      color: white;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    .chan-danh-sach { margin: 0; padding: 0; }
+    .chan-danh-sach li { margin-bottom: 0.7rem; }
+    .chan-lien-ket {
+      color: rgba(255, 255, 255, 0.62);
+      font-size: 0.88rem;
+      transition: color var(--toc-do-nhanh);
+    }
+    .chan-lien-ket:hover { color: var(--mau-vang-cam); }
+    .chan-duoi {
+      padding: 1rem 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.45);
+      font-size: 0.82rem;
+    }
+    .chan-duoi p { color: inherit; }
+
     /* Banner */
     .ca-nhan-banner {
       background: linear-gradient(135deg, var(--mau-do-gach) 0%, #7B1A13 100%);
@@ -373,9 +467,32 @@ $pageTitle = 'Trang Cá Nhân – BẾP VIỆT';
 
     /* Responsive */
     @media (max-width: 768px) {
+      .nav-noi { height: 64px; padding: 0 var(--khoang-md); }
+      .ca-nhan-trang { padding-top: 64px; }
+      .thanh-dieu-huong .nav-menu {
+        display: none; position: absolute; top: 64px; right: 0; left: 0;
+        flex-direction: column; align-items: stretch; padding: var(--khoang-sm) var(--khoang-md);
+        background: var(--mau-nen-trang); border-bottom: 1px solid var(--mau-vien);
+      }
+      .thanh-dieu-huong .nav-menu.mo { display: flex; }
+      .thanh-dieu-huong .nav-menu > li { width: 100%; }
+      .thanh-dieu-huong .nav-lien-ket { display: block; }
+      .nav-menu-con { position: static; margin: 0 8px; box-shadow: none; }
+      .thanh-dieu-huong .nav-menu > li:hover .nav-menu-con { display: none; }
+      .thanh-dieu-huong .nav-menu > li.menu-con-mo .nav-menu-con { display: block; }
+      .nav-tai-khoan { margin-left: auto; }
+      .nav-tai-khoan span { display: none; }
+      .nav-menu-toggle { display: block; }
+      .chan-noi { padding-top: 2.5rem; }
+      .chan-luoi { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .chan-cot-lon { grid-column: 1 / -1; }
       .ca-nhan-ho-so { flex-direction: column; align-items: flex-start; }
       .ca-nhan-hanh-dong { width: 100%; padding-bottom: 1.5rem; }
       .ca-nhan-ten { font-size: 1.5rem; }
+    }
+    @media (max-width: 480px) {
+      .chan-luoi { grid-template-columns: 1fr; }
+      .chan-cot-lon { grid-column: auto; }
     }
   </style>
 </head>
@@ -1139,6 +1256,16 @@ $pageTitle = 'Trang Cá Nhân – BẾP VIỆT';
       var menu = document.getElementById('dropdown-menu');
       if (menu) menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
     }
+
+    document.getElementById('nav-toggle').addEventListener('click', function() {
+      document.getElementById('nav-menu').classList.toggle('mo');
+    });
+    document.querySelector('.nav-co-menu-con').addEventListener('click', function(event) {
+      if (window.innerWidth <= 768) {
+        event.preventDefault();
+        this.parentElement.classList.toggle('menu-con-mo');
+      }
+    });
 
     // Hiện thị thông báo toast
     function hienThiThongBao(loai, tieuDe, chiTiet) {
